@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="calculator.css" />
+</head>
+<body>
+  <div class="calculator">
+    <div class="calc-header">
+      <span>calculator</span>
+      <span class="title">Standard</span>
+    </div>
+
+    <div class="display">
+      <input type="text" class="input2" id="screen1"/>
+      <input type="text" class="input1" id="screen2"/>
+    </div>
+
+  
+    <div class="memory-section">
+      <h4>MC</h4>
+      <h4>MR</h4>
+      <h4>M+</h4>
+      <h4>M-</h4>
+      <h4>MS</h4>
+      <h4>M-</h4>
+    </div>
+
+
+    <div class="buttons">
+      <button onclick="operators('%')">%</button>
+      <button onclick="ce()">CE</button>
+      <button onclick="c()">C</button>
+      <button onclick="del()">⌫</button>
+
+      <button>1/x</button>
+      <button>x²</button>
+      <button onclick="operators('√x')">√x</button>
+      <button onclick="operators('/')">÷</button>
+
+      <button onclick="numberDisplay(7)">7</button>
+      <button onclick="numberDisplay(8)">8</button>
+      <button onclick="numberDisplay(9)">9</button>
+      <button onclick="operators('x')">x</button>
+
+      <button onclick="numberDisplay(4)">4</button>
+      <button onclick="numberDisplay(5)">5</button>
+      <button onclick="numberDisplay(6)">6</button>
+      <button onclick="operators('+')">-</button>
+
+      <button onclick="numberDisplay(1)">1</button>
+      <button onclick="numberDisplay(2)">2</button>
+      <button onclick="numberDisplay(3)">3</button>
+      <button onclick="operators('+')">+</button>
+
+      <button>±</button>
+      <button onclick="numberDisplay(0)">0</button>
+      <button>.</button>
+      <button onclick="equals()">=</button>
+    </div>
+  </div>
+</body>
+<script src="calculator.js"></script>
+</html>

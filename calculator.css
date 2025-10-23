@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.calculator {
+  background: #b9a02f;
+  width: 330px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #555;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+/* Display area */
+.display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.display input {
+  background: none;
+  text-align: right;
+  width: 100%;
+  color: #333;
+}
+
+.display .history {
+  font-size: 14px;
+  color: #888;
+}
+
+.display .result {
+  font-size: 28px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Memory section */
+.memory-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3px;
+}
+
+.memory-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.memory-section h4:hover {
+  color: #2e7d32; /* green hover */
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  background: #bad2e9;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: #e2e6ea;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:nth-child(4n) {
+  color: #1976d2; /* operators */
+}
+
+button:last-child {
+  
+  color: #000;
+}
+
+button:last-child:hover {
+  background: #145ea8;
+}

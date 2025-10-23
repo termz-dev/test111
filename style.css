@@ -3,25 +3,26 @@
     margin: 0;
     box-sizing: border-box;
 }
-.nav-img{
-   width: 160px; 
-}
-.nav-wrapper{
-    height: 80px;
-    display: flex;
-    position: fixed;
-    top: 0;
-}
 
-.nav{
-    display: flex;
-    justify-content: space-between;
-}
-.nav-items{
-    display: flex;
+body{
 
 }
-.nav-items li{
-    list-style: none;
-    padding: 20px;
+
+.block{
+    display: flex;
+    margin-top: 200px;
+    margin-left: 300px;
+    margin-right: 300px;
+    padding: 60px;
+    background: rgba(0, 179, 255, 0.111);
+    justify-content: center;
+    align-items: center;
+}
+.block input{
+    padding: 5px;
+}
+form button{
+    padding: 5px;
+    background-color: blue;
+    color: #fff;
 }

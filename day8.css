@@ -1,0 +1,17 @@
+
+.hide {
+    display: none;
+}
+h1{
+    color: blue;
+}
+button{
+    background: blue;
+    color: white;
+    border-radius: 5px;
+    padding: 5px 20px;
+    margin: 5px;
+}
+li{
+    
+}

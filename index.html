@@ -7,44 +7,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="">
   <meta name="author" content="">
-
+  <link rel="stylesheet" href="style.css">
   <title>ProgrammingKnowledge | Home</title>
 
-  <!-- Font Awesome Icons -->
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700" rel="stylesheet">
-  <link href='https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic' rel='stylesheet' type='text/css'>
+ 
 
   <!-- Plugin CSS -->
-  <link href="vendor/magnific-popup/magnific-popup.css" rel="stylesheet">
+ 
 
   <!-- Theme CSS - Includes Bootstrap -->
-  <link rel="stylesheet" href="style.css">
+ 
     <title>Document</title>
+    <script src="day 5.js"></script>
 </head>
 <body>
 
-<div class="nav-wrapper">
-    <div class="nav">
-        <div class="nav-brand">
-            <img src="/co.jpg" alt="" class="nav-img">
-        </div>
-        <div class="nav">
-            <ul class="nav-items">
-                <li>About</li>
-                <li>Programmes</li>
-                <li>Admissions</li>
-                <li>News</li>
-                <li>E-portal</li>
-                <li>Contact</li>
-                <li>SQI scholarship</li>
-            </ul>
-        </div>
-    </div>
+  <button onclick="changeUi()" id="btn">Click me</button>
+  <p id="demo"></p>
+
+<div class="block">
+  <div action="">
+    <input type="text" id="inp1">
+    <select id="operator">
+      <option value="-">-</option>
+      <option value="+">+</option>
+      <option value="x">x</option>
+      <option value="/">/</option>
+    </select>
+    <input type="text" id="inp2">
+    <button type="submit" class="btn" onclick="canCalculate()">submit</button>
+  </div>
+  <input  id="output">
 </div>
 
+<p id="output2"></p>
     
 </body>
 </html>
