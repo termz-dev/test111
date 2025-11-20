@@ -1,0 +1,64 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="firebaseday2.css">
+</head>
+<body>
+
+    <h2>Add Product</h2>
+<form id="productForm">
+  <input type="text" id="image" placeholder="Image URL" required />
+  <input type="text" id="amount" placeholder="Price" required />
+  <textarea id="description" placeholder="Description" required></textarea>
+  <button type="submit">Add Product</button>
+</form>
+
+</body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCOFsTTgfD0C9szD-k_HsCENjBj8IXDIm0",
+    authDomain: "november-firebase-fd1c2.firebaseapp.com",
+    projectId: "november-firebase-fd1c2",
+    storageBucket: "november-firebase-fd1c2.firebasestorage.app",
+    messagingSenderId: "241766915975",
+    appId: "1:241766915975:web:743ea77369d0a7401c7d22"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const colRef = collection(db, 'products');
+
+  document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const image = document.getElementById('image').value;
+    const amount = document.getElementById('amount').value;
+    const description = document.getElementById('description').value;
+
+    try {
+      await addDoc(colRef, {
+        image,
+        amount,
+        description,
+        createdAt: new Date()
+      });
+     alert('product added successfully');
+      document.getElementById('productForm').reset();
+      window.location.href = './Firesbaseday1.html';
+    } catch (e) {
+      console.error(error);
+    }
+  });
+
+ 
+</script>
+</html>

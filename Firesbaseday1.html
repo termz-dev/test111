@@ -1,0 +1,111 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Products</title>
+    <link rel="stylesheet" href="firebaseday1.css">
+</head>
+<body>
+    <h1>Products</h1>
+    <button id="addprod">Add products</button>
+    <div id="display"></div>
+
+     <h1>Blogs</h1>
+     <button id="addblog">Add Blogs</button>
+    <div id="blogs"></div>
+</body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCOFsTTgfD0C9szD-k_HsCENjBj8IXDIm0",
+    authDomain: "november-firebase-fd1c2.firebaseapp.com",
+    projectId: "november-firebase-fd1c2",
+    storageBucket: "november-firebase-fd1c2.firebasestorage.app",
+    messagingSenderId: "241766915975",
+    appId: "1:241766915975:web:743ea77369d0a7401c7d22"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const colRef = collection(db, 'products');
+  const footRef = collection(db, 'footballers');
+
+  const productArr = [];
+  const getProducts = async () => {
+    try {
+      const res =  await getDocs(colRef);
+      res.docs.forEach((doc) => {
+        productArr.push({ ...doc.data(), id: doc.id });
+      });
+      displayProducts(productArr);
+
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  getProducts();
+
+  function displayProducts(products) {
+    const display = document.getElementById('display');
+    display.innerHTML = '';
+    products.forEach((product) => {
+      display.innerHTML += `
+      <div class="card">
+        <a href="detail.html?id=${product.id}">
+        <img src="${product.image}" alt="image"/>
+        </a>
+        <p>Price: $${product.amount}</p>
+        <p>${product.description}</p>
+        </div>
+      `;
+    });
+  }
+
+   const blogArr = [];
+   const getblog = async () => {
+    try {
+      const footRes =  await getDocs(footRef);
+      footRes.docs.forEach((doc) => {
+        blogArr.push({ ...doc.data(), id: doc.id });
+      });
+      displayblog(blogArr);
+
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  getblog();
+
+  function displayblog(blog) {
+    const blogs  = document.getElementById('blogs');
+    blogs.innerHTML = '';
+    blog.forEach((blog) => {
+      blogs.innerHTML += `
+      <div class="card">
+        <a href="blogdetail.html?id=${blog.id}">
+        <img src="${blog.image}" alt="image"/>
+        <p>Price: $${blog.amount}</p>
+        <p>${blog.description}</p>
+        </a>
+        </div>
+      `;
+    });
+  }
+
+document.getElementById('addprod').addEventListener('click', () => {
+  window.location.href = './firebaseday2.html';
+});
+document.getElementById('addblog').addEventListener('click', () => {
+  window.location.href = './addblog.html';
+});
+
+
+</script>
+</html>

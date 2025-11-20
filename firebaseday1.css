@@ -1,0 +1,108 @@
+/* firebaseday1.css */
+
+/* Basic styling */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f7f8fa;
+  color: #222;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Section titles */
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* Container grid for both products and blogs */
+#display, #blogs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+/* Card styling */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+button{
+  align-content: center;
+  display: block;
+  margin: 20px auto;
+  justify-items: center;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Hover animation */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Image styling */
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Text inside cards */
+.card p {
+  margin: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card p:first-of-type {
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* Links (for product detail page) */
+.card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  #display, #blogs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #display, #blogs {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .card img {
+    height: 180px;
+  }
+}
